@@ -80,7 +80,6 @@ price_t = price_(t-1) * exp(predicted_return_t)
 - Crypto trades 24/7, so the last row from Yahoo is the current, still-incomplete day. It is kept as-is in this version.
 - Train and test periods fall in different market regimes: train prices range from about 10 to 59 USD, while test prices range from about 57 to 97 USD.
 
-![HYPE close with train/val/test boundaries](images/close_and_split.png)
 
 ## 4. Performance Analysis
 
@@ -97,9 +96,6 @@ price_t = price_(t-1) * exp(predicted_return_t)
 | LSTM basic | 3.032 (0.003) | 2.232 (0.004) | 2.834 (0.005) | -0.003 (0.003) | 53.2 (2.2) |
 | LSTM technical | 3.042 (0.007) | 2.243 (0.009) | 2.851 (0.010) | -0.013 (0.007) | 51.5 (3.6) |
 
-![Forecast vs actual](images/forecast_vs_actual.png)
-
-![Predicted vs actual return](images/return_scatter.png)
 
 **Analysis**
 1. **The LSTM does not beat the naive baseline.** RMSE is 3.027 for the baseline versus 3.032 (basic) and 3.042 (technical). R² on return is at or below zero, meaning the model is no better than predicting "no change".
